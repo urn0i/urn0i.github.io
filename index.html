@@ -4,45 +4,52 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="潤いのポートフォリオ。イラスト制作・物書き・創作活動。">
-    <!-- Google Fonts（無料） -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
     <title>潤いのポートフォリオ</title>
   </head>
   <body>
+
     <header class="site-header">
       <nav>
         <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#works">Works</a>
-        <a href="#contact">Contact</a>
         <a href="#history">History</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main>
+
+      <!-- ヒーロー：最初に見える画面 -->
       <section class="hero">
         <h1>潤い</h1>
-        <p class="lead">描くこと、書くこと、つくること。</p>
+        <p class="hero-sub">描くこと、つくること。</p>
       </section>
 
-      <section id="about">
+      <!-- About -->
+      <section id="about" class="block">
         <h2>About</h2>
         <div class="content">
           <p>
-            大学生の潤いです！<br>
-            お絵描きが好きで、クリエイティブな将来を考えています！
+            大学生の潤いです。<br>
+            お絵描きが好きで、クリエイティブな将来を考えています。
           </p>
-
-          <h3>Profile</h3>
-          <ul>
+          <ul class="plain">
             <li>潤い</li>
             <li>神奈川県</li>
             <li>イラスト制作、物書き、創作活動</li>
           </ul>
+        </div>
+      </section>
 
-          <h3>Skills</h3>
+      <!-- Skills：表は残しつつ、見た目だけCSSで整える -->
+      <section id="skills" class="block">
+        <h2>Skills</h2>
+        <div class="content">
           <table>
             <tr>
               <th>OS</th>
@@ -64,28 +71,28 @@
         </div>
       </section>
 
-      <section id="works">
+      <!-- Works -->
+      <section id="works" class="block">
         <h2>Works</h2>
         <div class="content">
           <p>アピールできる活動内容を書きましょう。</p>
 
-          <!-- 作品画像が1〜3枚ある場合は、ここに並べます。無ければ丸ごと消してOK -->
-          <!--
+          <!-- イラストが1〜3枚ある場合はここのコメントを外して使う。ない場合は丸ごと削除してOK
           <div class="gallery">
             <figure>
               <img src="images/work1.webp" alt="作品1の説明" loading="lazy">
-              <figcaption>作品 1</figcaption>
+              <figcaption>作品タイトル</figcaption>
             </figure>
           </div>
           -->
 
-          <ul>
+          <ul class="plain">
             <li><a href="https://github.com/">GitHub</a></li>
             <li><a href="https://qiita.com/">Qiita</a></li>
             <li><a href="https://zenn.dev/">Zenn</a></li>
             <li>
               作った作品
-              <ul>
+              <ul class="plain nested">
                 <li><a href="https://example.com/">作品 1</a></li>
                 <li><a href="https://example.com/">作品 2</a></li>
               </ul>
@@ -94,19 +101,8 @@
         </div>
       </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <div class="content">
-          <p>連絡先や SNS のアカウントを書きましょう。</p>
-          <ul>
-            <li><a href="mailto:name@example.com">Mail</a></li>
-            <li><a href="https://twitter.com/n_yobikou">X(旧 Twitter)</a></li>
-            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="history">
+      <!-- History -->
+      <section id="history" class="block">
         <h2>History</h2>
         <div class="content">
           <p>学歴、職歴、アルバイト、インターン経験など。</p>
@@ -126,10 +122,25 @@
           </table>
         </div>
       </section>
+
+      <!-- Contact -->
+      <section id="contact" class="block">
+        <h2>Contact</h2>
+        <div class="content">
+          <p>連絡先や SNS のアカウントを書きましょう。</p>
+          <ul class="plain">
+            <li><a href="mailto:name@example.com">Mail</a></li>
+            <li><a href="https://twitter.com/n_yobikou">X（旧 Twitter）</a></li>
+            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </section>
+
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <p>&copy; 2026 潤い</p>
     </footer>
+
   </body>
 </html>
