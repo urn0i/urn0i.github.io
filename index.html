@@ -3,83 +3,181 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link href="style.css" rel="stylesheet">
+
     <title>潤いのポートフォリオ</title>
+    <meta name="description" content="潤いのプロフィール、創作活動、作品を紹介するポートフォリオサイトです。">
   </head>
-  <body>
+
+  <body id="top">
+
+    <!-- Header -->
     <h1>潤い</h1>
-    
-    <h2>About</h2>
-    <p>
-      ZEN大学生の潤いです！<br>
-      お絵描きが好きで、クリエイティブな将来を考えています！
-    </p>
 
-    <h3>Profile</h3>
-    <ul>
-      <li>潤い</li>
-      <li>神奈川県</li>
-      <li>イラスト制作、物書き、創作活動</li>
-    </ul>
+    <header>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#works">Works</a>
+        <a href="#history">History</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <h3>Skills</h3>
-    <table>
-      <tr>
-        <th>OS</th>
-        <td>Windows, Ubuntu など</td>
-      </tr>
-      <tr>
-        <th>Engine, Frameworks</th>
-        <td>Node.js, Express など</td>
-      </tr>
-      <tr>
-        <th>Tool, MiddleWare</th>
-        <td>Git, PostgreSQL など</td>
-      </tr>
-      <tr>
-        <th>資格・免許</th>
-        <td>情報処理技術者、LPIC など</td>
-      </tr>
-    </table>
 
-    <h3>Works</h3>
-    <p>アピールできる活動内容を書きましょう。</p>
-    <ul>
-      <li><a href="https://github.com/">GitHub</a></li>
-      <li><a href="https://qiita.com/">Qiita</a></li>
-      <li><a href="https://zenn.dev/">Zenn</a></li>
-      <li>
-        作った作品
-        <ul>
-          <li><a href="https://example.com/">作品 1</a></li>
-          <li><a href="https://example.com/">作品 2</a></li>
-        </ul>
-      </li>
-    </ul>
+    <!-- About -->
+    <section id="about">
+      <h2>About</h2>
 
-    <h3>Contact</h3>
-    <p>連絡先や SNS のアカウントを書きましょう。</p>
-    <ul>
-      <li><a href="mailto:name@example.com">Mail</a></li>
-      <li><a href="https://twitter.com/n_yobikou">X(旧 Twitter)</a></li>
-      <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-    </ul>
+      <p>
+        大学生の潤いです。<br>
+        イラスト制作や文章表現など、
+        アイデアを形にする創作活動に関心があります。<br>
+        将来はクリエイティブな分野で、
+        誰かの心に残るものを生み出すことを目指しています。
+      </p>
 
-    <h3>History</h3>
-    <p>学歴、職歴、アルバイト、インターン経験など。</p>
-    <table>
-      <tr>
-        <th>2019 年</th>
-        <td><a href="https://dwango.co.jp/">株式会社ドワンゴ</a> 入社</td>
-      </tr>
-      <tr>
-        <th>2018 年</th>
-        <td>学校法人角川ドワンゴ学園 <a href="https://nnn.ed.jp/">N高等学校</a> 卒業</td>
-      </tr>
-      <tr>
-        <th>20XX 年</th>
-        <td>表彰、受賞歴、メディア掲載記事などあれば</td>
-      </tr>
-    </table>  
+      <h3>Profile</h3>
+
+      <ul>
+        <li>名前：潤い</li>
+        <li>居住地：神奈川県</li>
+        <li>興味・関心：イラスト制作、文章表現、創作活動</li>
+        <li>将来の目標：創造性を活かした仕事に携わること</li>
+      </ul>
+    </section>
+
+
+    <!-- Skills -->
+    <section>
+      <h2 id="skills">Skills</h2>
+
+      <table>
+        <tr>
+          <th>Creative</th>
+          <td>イラスト制作、文章作成</td>
+        </tr>
+
+        <tr>
+          <th>Web</th>
+          <td>HTML、CSS（学習中）</td>
+        </tr>
+
+        <tr>
+          <th>Tools</th>
+          <td>使用している制作ツールなど</td>
+        </tr>
+
+        <tr>
+          <th>Learning</th>
+          <td>現在学習している分野</td>
+        </tr>
+      </table>
+    </section>
+
+
+    <!-- Works -->
+    <section id="works">
+      <h2>Works</h2>
+
+      <p>
+        これまでに制作した作品や、
+        取り組んできた活動を紹介します。
+      </p>
+
+      <div class="works-container">
+
+        <article class="work-card">
+          <img src="images/work1.png" alt="イラスト作品">
+          <h3>Illustration</h3>
+          <p>オリジナルイラストの制作。</p>
+        </article>
+
+        <article class="work-card">
+          <img src="images/work2.png" alt="文章作品">
+          <h3>Writing</h3>
+          <p>文章や創作物の制作。</p>
+        </article>
+
+        <article class="work-card">
+          <img src="images/work3.png" alt="その他の制作物">
+          <h3>Creative Project</h3>
+          <p>企画やアイデアを形にした制作活動。</p>
+        </article>
+
+      </div>
+
+      <h3>External Links</h3>
+
+      <ul>
+        <li><a href="https://github.com/">GitHub</a></li>
+        <li><a href="https://qiita.com/">Qiita</a></li>
+        <li><a href="https://zenn.dev/">Zenn</a></li>
+      </ul>
+    </section>
+
+
+    <!-- History -->
+    <section id="history">
+      <h2>History</h2>
+
+      <p>これまでの学習や活動の記録です。</p>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <span class="timeline-date">2024</span>
+
+          <div class="timeline-content">
+            <h3>University</h3>
+            <p>大学での学習を開始。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">2025</span>
+
+          <div class="timeline-content">
+            <h3>Creative Activities</h3>
+            <p>創作活動や作品制作に取り組む。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">2026</span>
+
+          <div class="timeline-content">
+            <h3>Web Learning</h3>
+            <p>HTML・CSSを用いたWeb制作を学習。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+
+      <p>
+        ご連絡はこちらからお願いいたします。
+      </p>
+
+      <ul>
+        <li><a href="mailto:name@example.com">Mail</a></li>
+        <li><a href="https://twitter.com/n_yobikou">X（旧 Twitter）</a></li>
+        <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
+      </ul>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 潤い Portfolio</p>
+      <a href="#top">Back to Top ↑</a>
+    </footer>
+
   </body>
 </html>
