@@ -233,3 +233,12 @@ iframe[src*="openprocessing"] {
 /* ---- 追加⑧ 表：行にマウスを乗せると項目名が黒くなる ---- */
 th { transition: color 0.3s ease; }
 tr:hover th { color: var(--ink); }
+
+/* ===== ヘッダー画像（バナー） ===== */
+.site-banner img {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 28vw, 320px);  /* 画面幅に合わせて高さが変わる */
+  object-fit: cover;                  /* 画像を歪ませず、はみ出た部分を切る */
+  object-position: center;            /* 切り取る位置（top / center / bottom） */
+}
