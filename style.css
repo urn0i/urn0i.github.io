@@ -1,188 +1,184 @@
-/* ========== 色・フォントをここで一括管理 ========== */
 :root {
-  --bg: #eef2f6;        /* 青みのある淡いグレー */
-  --surface: #ffffff;
-  --ink: #1c2b3a;       /* 深いネイビー（文字） */
-  --muted: #5d6f82;     /* 補助テキスト */
-  --line: #cfd8e1;      /* 罫線 */
-  --accent: #2f5d8a;    /* スチールブルー（リンク・アクセント） */
-
-  --font-head: "Shippori Mincho B1", serif;
-  --font-body: "Zen Kaku Gothic New", sans-serif;
+  --bg: #eef1f5;
+  --ink: #1c2434;
+  --sub: #5d6778;
+  --line: #c9d0db;
+  --accent: #3d63dd; 
 }
 
+/* ===== 基本 ===== */
 * { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 4rem; /* 固定ナビに見出しが隠れないように */
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: "Zen Kaku Gothic New", sans-serif;
   line-height: 1.9;
 }
 
-/* ========== ナビ ========== */
+a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+a:hover { color: var(--accent); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== ナビゲーション ===== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(238, 242, 246, 0.8);
-  backdrop-filter: blur(10px);
+  background: rgba(238, 241, 245, 0.8);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 .site-header nav {
   display: flex;
-  gap: 2rem;
+  gap: 1.8rem;
   max-width: 960px;
   margin: 0 auto;
   padding: 0.9rem 1.5rem;
+  font-size: 0.9rem;
+  overflow-x: auto;
 }
-.site-header a {
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.95rem;
-}
+.site-header a { text-decoration: none; color: var(--sub); }
 .site-header a:hover { color: var(--accent); }
 
-/* ========== ヒーロー（一番目立たせる場所） ========== */
+/* ===== ヒーロー ===== */
 .hero {
   max-width: 960px;
   margin: 0 auto;
-  padding: 12vh 1.5rem 10vh;
+  min-height: 78vh;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-h1 {
+.hero h1 {
   margin: 0;
-  font-family: var(--font-head);
+  font-size: clamp(4.5rem, 18vw, 11rem);
   font-weight: 700;
-  font-size: clamp(4rem, 16vw, 9rem);
   line-height: 1.1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
-/* 名前の下に線が伸びる（ページ読み込み時の1回だけの動き） */
-h1::after {
+.hero h1::after {
   content: "";
   display: block;
-  height: 2px;
-  width: min(100%, 360px);
-  margin-top: 1.2rem;
+  width: 100%;
+  max-width: 240px;
+  height: 3px;
+  margin-top: 1rem;
   background: var(--accent);
   transform-origin: left;
-  animation: draw 1.2s ease-out both;
+  animation: draw 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes draw {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
 }
-.lead {
-  margin: 1.5rem 0 0;
-  color: var(--muted);
-  font-size: 1.1rem;
+.hero-sub {
+  margin: 1.2rem 0 0;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--sub);
   letter-spacing: 0.15em;
 }
 
-/* ========== セクション：左に見出し、右に内容 ========== */
-section[id] {
+/* ===== 各セクション===== */
+.block {
   max-width: 960px;
   margin: 0 auto;
   padding: 3.5rem 1.5rem;
   border-top: 1px solid var(--line);
   display: grid;
   grid-template-columns: 180px 1fr;
-  gap: 1.5rem 2rem;
+  gap: 1.5rem;
+  scroll-margin-top: 3rem;
 }
-h2 {
+.block h2 {
   margin: 0;
-  font-family: var(--font-head);
-  font-size: 1.6rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-h3 {
-  margin: 2.2rem 0 0.6rem;
-  font-family: var(--font-head);
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--accent);
+  letter-spacing: 0.08em;
 }
-.content > :first-child { margin-top: 0; }
-p { margin: 0 0 1rem; }
+.content p { margin: 0 0 1rem; }
 
-/* ========== リスト・リンク ========== */
-ul { margin: 0; padding-left: 1.2rem; }
-li::marker { color: var(--accent); }
-a {
-  color: var(--accent);
-  text-underline-offset: 0.25em;
+/* ===== リスト ===== */
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-a:hover { color: var(--ink); }
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+.plain li { padding: 0.15rem 0; }
+.plain.nested { padding-left: 1.2rem; }
 
-/* ========== 表（Skills / History） ========== */
+/* ===== 表 ===== */
 table {
   width: 100%;
   border-collapse: collapse;
 }
 th, td {
-  padding: 0.8rem 0;
+  padding: 0.9rem 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
+tr:first-child th, tr:first-child td { border-top: 1px solid var(--line); }
 th {
-  width: 11rem;
+  width: 40%;
   padding-right: 1rem;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--sub);
 }
 
-/* ========== 作品ギャラリー（画像を載せるとき用） ========== */
+/* ===== イラスト ===== */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.5rem;
   margin: 1.5rem 0 2rem;
 }
-.gallery figure { margin: 0; }
 .gallery img {
-  display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  display: block;
 }
 .gallery figcaption {
   margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--sub);
 }
 
-/* ========== フッター ========== */
-footer {
+/* ===== フッター ===== */
+.site-footer {
   max-width: 960px;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 4rem;
+  padding: 2rem 1.5rem 3rem;
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--sub);
 }
 
-/* ========== スマホ表示 ========== */
-@media (max-width: 700px) {
-  section[id] { grid-template-columns: 1fr; }
-  th { width: 8rem; }
-  .site-header nav { gap: 1.2rem; }
+/* ===== スマホ表示 ===== */
+@media (max-width: 640px) {
+  .block {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+  }
+  th { width: 45%; }
 }
 
 /* 動きが苦手な人向けの設定 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  h1::after { animation: none; }
+  .hero h1::after { animation: none; }
 }
