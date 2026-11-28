@@ -1,12 +1,10 @@
-/* ===== 色・文字サイズの設定（ここを変えると全体の雰囲気が変わる） ===== */
 :root {
-  --bg: #ffffff;       /* 背景：白 */
-  --ink: #000000;      /* 文字：黒 */
-  --sub: #666666;      /* 補足の文字：グレー */
-  --line: #d4d4d4;     /* 細い罫線：薄いグレー */
+  --bg: #ffffff; 
+  --ink: #000000;
+  --sub: #666666;
+  --line: #d4d4d4; 
 }
 
-/* ===== 基本 ===== */
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -31,7 +29,6 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* ===== サイトタイトル（左上に大きく） ===== */
 .site-title {
   max-width: 960px;
   margin: 0 auto;
@@ -45,7 +42,6 @@ a:focus-visible {
   letter-spacing: 0.01em;
 }
 
-/* ===== ナビゲーション（スクロールしても上に残る） ===== */
 .site-header {
   position: sticky;
   top: 0;
@@ -66,7 +62,6 @@ a:focus-visible {
 .site-header a { text-decoration: none; color: var(--sub); }
 .site-header a:hover { color: var(--ink); }
 
-/* ===== 各セクション：左に見出し、右に中身 ===== */
 .block {
   max-width: 960px;
   margin: 0 auto;
@@ -77,7 +72,7 @@ a:focus-visible {
   gap: 1.5rem;
   scroll-margin-top: 3rem;
 }
-/* 最初のセクションだけ罫線なし（ナビの線と重ならないように） */
+
 .block.first { border-top: none; }
 
 .block h2 {
@@ -88,7 +83,6 @@ a:focus-visible {
 }
 .content p { margin: 0 0 1rem; }
 
-/* ===== リスト ===== */
 .plain {
   list-style: none;
   margin: 0;
@@ -97,7 +91,6 @@ a:focus-visible {
 .plain li { padding: 0.15rem 0; }
 .plain.nested { padding-left: 1.2rem; }
 
-/* ===== 表（Skills / History） ===== */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -116,7 +109,6 @@ th {
   color: var(--sub);
 }
 
-/* ===== イラストを載せるとき用（1〜3枚想定） ===== */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -134,7 +126,6 @@ th {
   color: var(--sub);
 }
 
-/* ===== フッター ===== */
 .site-footer {
   max-width: 960px;
   margin: 0 auto;
@@ -144,7 +135,6 @@ th {
   color: var(--sub);
 }
 
-/* ===== スマホ表示 ===== */
 @media (max-width: 640px) {
   .block {
     grid-template-columns: 1fr;
@@ -154,18 +144,10 @@ th {
   th { width: 45%; }
 }
 
-/* 動きが苦手な人向けの設定 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 
-
-/* =====================================================
-   ここから追加分（番号 1・3・4・6・8）
-   ===================================================== */
-
-/* ---- 追加① セクション番号（01, 02, 03…）----
-   HTMLは変えず、CSSのカウンターで見出しの上に自動で番号を付ける */
 main { counter-reset: section; }
 
 .block h2::before {
@@ -179,8 +161,6 @@ main { counter-reset: section; }
   color: var(--sub);
 }
 
-/* ---- 追加③ スクロールで各セクションがふわっと現れる ----
-   CSSだけで動作。非対応のブラウザでは何も起きず、普通に表示される */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .block h2,
@@ -196,7 +176,6 @@ main { counter-reset: section; }
   }
 }
 
-/* ---- 追加④ ナビ：ホバーで下線が左から伸びる ---- */
 .site-header a {
   position: relative;
   padding-bottom: 0.2rem;
@@ -215,30 +194,119 @@ main { counter-reset: section; }
 }
 .site-header a:hover::after { transform: scaleX(1); }
 
-/* ---- 追加⑥ 埋め込み（YouTube / OpenProcessing）を枠付きで統一 ---- */
 iframe {
   display: block;
   width: 100%;
-  height: auto;            /* HTML側の height 指定より aspect-ratio を優先させる */
+  height: auto;
   aspect-ratio: 16 / 9;
   margin: 1rem 0;
   border: 1px solid var(--ink);
 }
-/* OpenProcessing は正方形のまま、大きくなりすぎないように */
+
 iframe[src*="openprocessing"] {
   aspect-ratio: 1 / 1;
   max-width: 480px;
 }
 
-/* ---- 追加⑧ 表：行にマウスを乗せると項目名が黒くなる ---- */
 th { transition: color 0.3s ease; }
 tr:hover th { color: var(--ink); }
 
-/* ===== ヘッダー画像（バナー） ===== */
 .site-banner img {
   display: block;
   width: 100%;
-  height: clamp(140px, 28vw, 320px);  /* 画面幅に合わせて高さが変わる */
-  object-fit: cover;                  /* 画像を歪ませず、はみ出た部分を切る */
-  object-position: center;            /* 切り取る位置（top / center / bottom） */
+  height: clamp(140px, 28vw, 320px);  
+  object-fit: cover; 
+  object-position: center; 
+}
+
+.fade-in-ready {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in-ready.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.zoomable {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #333;   
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+.back-to-top.is-show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.back-to-top:hover {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-ready,
+  .lightbox,
+  .back-to-top {
+    transition: none;
+  }
 }
